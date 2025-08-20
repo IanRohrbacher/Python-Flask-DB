@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Page</title>
+    <meta charset="UTF-8">
+    <style>
+        .schedule-button {
+            text-decoration: none;
+            padding: 5px 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            display: inline-block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Search -->
+    <div class="container">
+        <h2>Search Student:</h2>
+        <!-- Search Form by Name -->
+        <form method="GET" action="/student">
+            <input type="hidden" name="type" value="name">
+            <input type="text" name="search" placeholder="Search by name" value="{{ search_query if search_type == 'name' else '' }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <!-- Search Form by ID -->
+        <form method="GET" action="/student">
+            <input type="hidden" name="type" value="id">
+            <input type="text" name="search" placeholder="Search by ID" value="{{ search_query if search_type == 'id' else '' }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Clear Search -->
+    <form method="GET" action="/student">
+        <input type="hidden" name="type" value="name">
+        <input type="hidden" name="search" value="">
+        <button type="submit">Clear</button>
+    </form>
+
+    <!-- Create new Student -->
+    <div class="container">
+        <form action="/student" method="POST">
+        <h2>Add Student:</h2>
+        <p>ID <input type="number" name="id" /></p>
+        <p>Name <input type="text" name="name" /></p>
+        <p>Department 
+            <select name="dept_name">
+                {% for department in departments %}
+                    <option value="{{ department }}">{{ department }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>Transfer Student: 
+            <input type="checkbox" name="transfer_student" value="true" onchange="toggleTransferInput(this)" />
+        </p>
+        <div id="transferDetails" style="display: none;">
+            <p>Previous Credits: <input type="text" name="tot_cred" /></p>
+        </div>
+        <script>
+            function toggleTransferInput(checkbox) {
+                const transferDetails = document.getElementById('transferDetails');
+                transferDetails.style.display = checkbox.checked ? 'block' : 'none';
+            }
+        </script>
+        <p><input type="submit" value="Submit" /></p>
+        </form>
+    </div>
+
+    <!-- Student Table -->
+    <div class="container">
+        <h2>Student List:</h2>
+        <table style="border: 1;" cellpadding="5" cellspacing="5">
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>GPA</th><th>Schedule</th></tr>
+            {% for row in data %}
+            <tr>
+                {% for d in row %}
+                <td>{{ d }}</td>
+                {% endfor %}
+                <td><a href="/schedule?id={{ row[0] }}" class="schedule-button">View</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

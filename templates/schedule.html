@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Course Page</title>
+    <meta charset="UTF-8">
+    <style>
+        .go-back-button {
+            text-decoration: none;
+            padding: 5px 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            display: inline-block;
+            text-align: center;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dropdown = document.querySelector('select[name="year-dropdown"]');
+            const rows = document.querySelectorAll("table tr");
+
+            dropdown.addEventListener("change", function () {
+                const selectedYear = dropdown.value;
+
+                rows.forEach((row, index) => {
+                    // Skip the header row
+                    if (index === 0) return;
+
+                    const rowId = row.id; // Use the row's id
+                    if (selectedYear === "all" || rowId.endsWith(selectedYear)) {
+                        row.style.display = "";
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <!-- Go Back -->
+    <div class="container">
+        <a href="/student" class="go-back-button">Go Back</a>
+    </div>
+
+    <!-- Year Dropdown -->
+    <p>Year
+        <select name="year-dropdown">
+            <option value="all">All</option>
+            {% for year in years %}
+                <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <!-- Student Table -->
+    <div class="container">
+        <h2>{{ student }} Courses:</h2>
+        <table style="border: 1;" cellpadding="5" cellspacing="5">
+            <tr><th>ID</th><th>Name</th><th>Course</th><th>Semester</th><th>Year</th></tr>
+            {% for row in data %}
+            <tr id="{{ row[4] }}">
+                <td>{{ row[0] }}</td>
+                <td>{{ student }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
