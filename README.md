@@ -1,11 +1,13 @@
 # Python Flask DB
-A Flask web application that connects to a MySQL database. It provides routes for displaying an index page, searching/selecting students, and viewing course schedules. The app uses Jinja2 templates for rendering HTML.
+Spring 2025 — CS 33007: Intro to Database Sys Design — Class Assignment
 
-> **Note:** This was a class project for CS 33007 (Intro to Database Sys Design), Spring 2025, to learn how to use Flask.
+Flask web app for MySQL database interaction and learning. Provides routes for displaying an index page, searching/selecting students, and viewing course schedules. Uses Jinja2 templates for HTML rendering.
+
 
 ## Structure
 - `main.py`: Main Flask app
-- `templates/`: HTML templates for the web interface
+- `templates/`: HTML templates
+
 
 ## How to Run
 1. Install dependencies:
@@ -13,10 +15,16 @@ A Flask web application that connects to a MySQL database. It provides routes fo
    pip install flask flask-mysqldb rich
    ```
 2. Configure your MySQL credentials in `main.py`.
-3. Run the app:
+3. Run:
    ```
    python main.py
    ```
 
-## Licensing
-The code in this project is licensed under MIT license.
+
+---
+> **CLASS PROJECT / REFERENCE ONLY:** This was a one-off assignment and is not maintained. Provided for reference only. Do NOT copy and paste my work, but feel free to use it as a learning resource.
+---
+
+
+## License
+The code in this project is licensed under the MIT license.
